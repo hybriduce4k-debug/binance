@@ -1,5 +1,14 @@
+"use client";
+
+import { useState } from "react";
+import { AuthModal } from "@components/ui/AuthModal";
+
 export function HeroSection() {
+  const [authOpen, setAuthOpen] = useState(false);
+  const [authMode, setAuthMode] = useState<"login" | "signup">("signup");
+
   return (
+    <>
     <section className="relative overflow-hidden bg-[radial-gradient(circle_at_top,_rgba(252,213,53,0.16),_transparent_35%),radial-gradient(circle_at_50%_20%,_rgba(68,193,255,0.12),_transparent_30%),#0B0E11] py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(300px,0.9fr)] items-center">
@@ -12,9 +21,9 @@ export function HeroSection() {
               Trade over 350 cryptocurrencies with top liquidity, low fees, and award-winning security.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-              <a href="https://accounts.binance.com/en/register?registerChannel=homepage" className="inline-flex items-center justify-center rounded-full bg-brand-yellow px-6 py-3 text-sm font-semibold text-bg-primary transition hover:bg-brand-yellow-dim">
+              <button onClick={() => setAuthOpen(true)} className="inline-flex items-center justify-center rounded-full bg-brand-yellow px-6 py-3 text-sm font-semibold text-bg-primary transition hover:bg-brand-yellow-dim">
                 Sign Up
-              </a>
+              </button>
               <button className="rounded-full border border-border-default px-6 py-3 text-sm text-text-secondary transition hover:border-brand-yellow hover:text-text-primary">
                 View Markets
               </button>
@@ -73,5 +82,7 @@ export function HeroSection() {
         </div>
       </div>
     </section>
+    <AuthModal open={authOpen} mode={authMode} onClose={() => setAuthOpen(false)} onModeChange={setAuthMode} />
+    </>
   );
 }

@@ -2,8 +2,11 @@
 
 import { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useTicker } from "@hooks/useTicker";
 import clsx from "clsx";
+import { AuthModal } from "@components/ui/AuthModal";
+import { useAuthStore } from "@stores/useAuthStore";
 
 const ALL_PAIRS = [
   "BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "XRPUSDT", "DOGEUSDT",
@@ -19,6 +22,11 @@ export function TopBar({ symbol }: Props) {
   const { ticker, wsStatus } = useTicker(symbol);
   const [showPairs, setShowPairs] = useState(false);
   const [search, setSearch] = useState("");
+  const [authOpen, setAuthOpen] = useState(false);
+  const [authMode, setAuthMode] = useState<"login" | "signup">("login");
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const userId = useAuthStore((state) => state.userId);
+  const logout = useAuthStore((state) => state.logout);
   const router = useRouter();
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -46,11 +54,19 @@ export function TopBar({ symbol }: Props) {
     router.push(`/trade/${pair}`);
   }
 
+  function openAuth(mode: "login" | "signup") {
+    setAuthMode(mode);
+    setAuthOpen(true);
+  }
+
   return (
+    <>
     <header className="flex items-center h-10 px-3 bg-bg-secondary border-b border-border-default shrink-0 gap-4 overflow-x-auto">
       {/* Logo */}
       <div className="flex items-center gap-1.5 shrink-0">
-        <span className="text-brand-yellow font-bold text-base tracking-tight">▲ Binance</span>
+        <Link href="/dashboard" className="text-brand-yellow font-bold text-base tracking-tight">
+          ▲ Binance
+        </Link>
       </div>
 
       {/* Searchable symbol selector */}
@@ -139,15 +155,30 @@ export function TopBar({ symbol }: Props) {
             "bg-bear-red": wsStatus === "error" || wsStatus === "closed",
           })}
         />
-        <button className="text-xs text-text-secondary hover:text-text-primary transition-colors hidden sm:block">Markets</button>
+        <button onClick={() => router.push("/markets")} className="text-xs text-text-secondary hover:text-text-primary transition-colors hidden sm:block">Markets</button>
         <button className="text-xs text-text-secondary hover:text-text-primary transition-colors hidden sm:block">Orders</button>
-        <button className="bg-brand-yellow text-bg-primary text-xs font-semibold px-3 py-1 rounded hover:bg-brand-yellow-dim transition-colors">
-          Log In
-        </button>
-        <button className="border border-brand-yellow text-brand-yellow text-xs font-semibold px-3 py-1 rounded hover:bg-brand-yellow hover:text-bg-primary transition-colors hidden sm:block">
-          Register
-        </button>
+        {isAuthenticated ? (
+          <>
+            <span className="max-w-28 truncate rounded border border-brand-yellow/40 px-2 py-1 text-xs text-brand-yellow">
+              {userId ?? "Demo"}
+            </span>
+            <button onClick={logout} className="text-xs text-text-secondary hover:text-text-primary transition-colors">
+              Log Out
+            </button>
+          </>
+        ) : (
+          <>
+            <button onClick={() => openAuth("login")} className="bg-brand-yellow text-bg-primary text-xs font-semibold px-3 py-1 rounded hover:bg-brand-yellow-dim transition-colors">
+              Log In
+            </button>
+            <button onClick={() => openAuth("signup")} className="border border-brand-yellow text-brand-yellow text-xs font-semibold px-3 py-1 rounded hover:bg-brand-yellow hover:text-bg-primary transition-colors hidden sm:block">
+              Register
+            </button>
+          </>
+        )}
       </div>
     </header>
+    <AuthModal open={authOpen} mode={authMode} onClose={() => setAuthOpen(false)} onModeChange={setAuthMode} />
+    </>
   );
 }
