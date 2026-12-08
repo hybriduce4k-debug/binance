@@ -69,9 +69,10 @@ export function Dashboard() {
                 </div>
                 <div className="min-w-0">
                   <h1 className="truncate text-xl font-semibold">{userId?.split("@")[0] || "Demo Trader"}</h1>
-                  <button className="mt-3 rounded bg-[#2b3139] px-3 py-1.5 text-xs text-[#f0b90b] hover:bg-[#3b4149]">
-                    Link Social Account ›
-                  </button>
+                  <div className="mt-3 flex items-center gap-1.5 text-xs text-[#0ecb81]">
+                    <span className="flex h-4 w-4 items-center justify-center rounded-full border border-[#0ecb81] text-[10px]">✓</span>
+                    Verified account
+                  </div>
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-6 text-sm sm:grid-cols-3">
@@ -89,82 +90,6 @@ export function Dashboard() {
                   <p className="mt-7 text-[#848e9c]">Followers</p>
                   <p className="mt-1">0 ›</p>
                 </div>
-              </div>
-            </section>
-
-            <section className="mt-10">
-              <h2 className="mb-14 text-xl font-semibold">Get Started</h2>
-              <div className="relative grid gap-4 lg:grid-cols-[2fr_1fr_1fr]">
-                <div className="pointer-events-none absolute -top-7 left-0 right-[16.7%] hidden h-px bg-[#474d57] lg:block" />
-                {[1, 2, 3].map((step) => (
-                  <span
-                    key={step}
-                    className={`absolute -top-[38px] hidden h-7 w-7 -translate-x-1/2 rotate-45 items-center justify-center rounded-md text-sm font-semibold lg:flex ${
-                      step === 1 ? "left-1 bg-[#eaecef] text-[#181a20]" : step === 2 ? "left-[66.4%] bg-[#2b3139] text-[#848e9c]" : "left-[83.2%] bg-[#2b3139] text-[#848e9c]"
-                    }`}
-                  >
-                    <span className="-rotate-45">{step}</span>
-                  </span>
-                ))}
-
-                <article className="flex min-h-[276px] flex-col justify-between rounded-2xl border border-[#f0b90b] bg-[#22221f] p-6 sm:p-7">
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="max-w-[330px]">
-                      <h3 className="text-xl font-semibold text-[#f6465d]">Verification not started</h3>
-                      <p className="mt-3 leading-6 text-[#848e9c]">Complete identity verification to unlock all account features.</p>
-                    </div>
-                    <div className="mt-8 hidden h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#3b3215] text-4xl text-[#f0b90b] sm:flex">!</div>
-                  </div>
-                  <button className="w-fit rounded bg-[#343c48] px-7 py-2 text-sm font-semibold text-[#eaecef] hover:bg-[#414a57]">
-                    View Details
-                  </button>
-                </article>
-
-                <article id="assets" className="flex min-h-[276px] flex-col justify-between rounded-2xl border border-[#2b3139] p-6 sm:p-7">
-                  <h3 className="text-xl font-semibold">Deposit</h3>
-                  <div className="flex flex-1 items-center justify-center py-4">
-                    <svg aria-hidden="true" viewBox="0 0 120 88" className="h-[88px] w-[120px]">
-                      <ellipse cx="60" cy="72" rx="43" ry="9" fill="#232831" />
-                      <path d="M31 55h49v14H31z" fill="#c99500" />
-                      <ellipse cx="55.5" cy="55" rx="24.5" ry="9" fill="#f0b90b" />
-                      <path d="M44 38h43v13H44z" fill="#d9a400" />
-                      <ellipse cx="65.5" cy="38" rx="21.5" ry="8" fill="#f8d12f" />
-                      <path d="M58 25h30v11H58z" fill="#c99500" />
-                      <ellipse cx="73" cy="25" rx="15" ry="6" fill="#f0b90b" />
-                      <path d="M72 21v8m-3-6h5m-5 3h5" stroke="#181a20" strokeWidth="1.5" strokeLinecap="round" />
-                    </svg>
-                  </div>
-                  <Link href="/trade/BTCUSDT" className="w-fit rounded bg-[#f0b90b] px-8 py-2 text-center text-sm font-semibold text-[#181a20] hover:bg-[#f8d12f]">
-                    Deposit
-                  </Link>
-                </article>
-
-                <article id="orders" className="flex min-h-[276px] flex-col justify-between rounded-2xl border border-[#2b3139] p-6 sm:p-7">
-                  <h3 className="text-xl font-semibold">Trade</h3>
-                  <div className="flex flex-1 items-center justify-center py-4">
-                    <svg aria-hidden="true" viewBox="0 0 140 88" className="h-[88px] w-[140px]">
-                      <path d="M12 72h116M12 50h116M12 28h116" stroke="#2b3139" strokeWidth="1" />
-                      <path d="m18 62 22-18 17 10 21-28 18 13 25-22" fill="none" stroke="#0ecb81" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-                      <circle cx="121" cy="17" r="4" fill="#0ecb81" />
-                    </svg>
-                  </div>
-                  <Link href="/trade/BTCUSDT" className="text-sm text-[#848e9c] hover:text-[#f0b90b]">
-                    ◷ Open charts and start trading
-                  </Link>
-                </article>
-              </div>
-            </section>
-
-            <section id="rewards" className="mt-10 grid gap-4 md:grid-cols-2">
-              <div className="rounded-2xl border border-[#2b3139] p-6">
-                <p className="text-sm text-[#848e9c]">Demo account</p>
-                <p className="mt-2 text-lg font-semibold">Your dashboard is ready</p>
-                <p className="mt-2 text-sm text-[#848e9c]">This demo uses sample profile information and does not connect to a real Binance account.</p>
-              </div>
-              <div id="referral" className="rounded-2xl border border-[#2b3139] p-6">
-                <p className="text-sm text-[#848e9c]">Quick access</p>
-                <Link href="/trade/BTCUSDT" className="mt-2 inline-block text-lg font-semibold hover:text-[#f0b90b]">Open BTC/USDT Trading ›</Link>
-                <p className="mt-2 text-sm text-[#848e9c]">Charts, order book, recent trades, and order form.</p>
               </div>
             </section>
 
@@ -400,6 +325,9 @@ export function Dashboard() {
             </section>
             <div className="sr-only" id="subaccounts">
               <span id="settings">Demo account settings</span>
+              <span id="assets">Assets</span>
+              <span id="orders">Orders</span>
+              <span id="referral">Referral</span>
             </div>
           </div>
         </main>
